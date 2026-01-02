@@ -1,21 +1,91 @@
-# Your project name ✨
-A short description of your project. Aim for 2-3 lines. \
+[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=21581365)
 
-Website url: [website.be](website.be) (optional)
+# Spell Sheet
 
-If you want to add more sections, please do so after the existing ones (avoid burying your sources under a lot of text!).
+An API that keeps track of your character, spells and spell slots.
 
-## Up & running (optional) 🏃‍➡️
-This should contain step by step instructions to run your project (delete this section if it's not relevant). \
-Also include login credentials or other vital information if needed.
+[spellsheet live on Render](https://spellsheet.onrender.com)
 
 ## Sources 🗃️
+
 List **ALL your used sources** here:
-- Used a tutorial or example code? Place a link to them here. (youtube, website, github, ...) and **list the files in which they were used**.
-- Used ChatGPT? Generate a ChatGPT share link: options (three dots) > share and **list the files in which it was used**. This will not work if you have uploaded images in your prompt. In that case, add screenshots instead.
 
-It's not enough to only list the sources here, also add the sources to the top of the files in which you used them and indicate the specific parts of the code which are not your own (by writing comments and refering to the correct source(s)). \
-IF you use a source as the base/start for a file, then first place the source in the file and **COMMIT it IMMEDIATELY, BEFORE** adding your own code or modifying it. \
-**ALWAYS** use concise BUT CLEAR commit messages!
+- [Gemini mongodb crash course](https://gemini.google.com/share/5a65f7f29434)
+  - no code directly given
+- [mongodb crud manual](https://www.mongodb.com/docs/manual/crud/#std-label-crud)
+  - used in server.js
+- [zod documentation](https://zod.dev/api)
 
-Have a look at the example repository: https://github.com/EHB-MCT/example-readme
+### Used packages
+
+- [zod](https://www.npmjs.com/package/zod)
+  - used in server.js to run json checks in a maintainable way
+
+### Endpoints
+
+#### GET /pingMe
+
+This is useless. But it sends back Bee Gees lyrics. Used to minimise server downtime to effectively 0.
+
+#### POST /auth/characters
+
+Get character data from this endpoint. Requires name and character ID.
+Order of the keys is not important.
+
+body:
+
+```json
+{
+  "id": "id",
+  "name": "name"
+}
+```
+
+#### POST /characters
+
+Add characters here. This returns the character object with the new ID.
+Please save the ID, you won't be able to see your character again otherwise.
+Order of the keys is not important.
+
+body:
+
+```json
+{
+  "name": "Mike the Almighty",
+  "class": "Wizard",
+  "level": 20,
+  "stats": {
+    "STR": 12,
+    "DEX": 8,
+    "CON": 14,
+    "INT": 20,
+    "WIS": 16,
+    "CHA": 15
+  },
+  "spellSlots": [4, 3, 3, 3, 3, 2, 2, 1, 1],
+  "spellList": ["wish"]
+}
+```
+
+#### PATCH /characters
+
+`name` and `level` can be replaced with any key in the character object. This only updates their respective fields. There is no "automatic" level up in this api at this moment.
+Order of the keys is not important.
+
+```json
+{
+  "id": "6945c27c15977d49a2d87e76",
+  "name": "Franz",
+  "level": 16
+}
+```
+
+#### DELETE /characters/:id
+
+Deletes your character.  
+No second chances, don't do this by accident.
+Or do... Like I care...
+
+##### variables
+
+id
