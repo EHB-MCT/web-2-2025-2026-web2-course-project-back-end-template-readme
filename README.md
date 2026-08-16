@@ -1,21 +1,20 @@
-# Your project name ✨
-A short description of your project. Aim for 2-3 lines. \
+[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=22112748)
+CaliBrussels
+Mijn website is een Calisthenics Parks site waar je snel outdoor gyms in Brussel kan vinden en bekijken.
 
-Website url: [website.be](website.be) (optional)
 
-If you want to add more sections, please do so after the existing ones (avoid burying your sources under a lot of text!).
+Website url: https://web2-course-project-back-end-vke1.onrender.com
 
-## Up & running (optional) 🏃‍➡️
-This should contain step by step instructions to run your project (delete this section if it's not relevant). \
-Also include login credentials or other vital information if needed.
+
 
 ## Sources 🗃️
-List **ALL your used sources** here:
-- Used a tutorial or example code? Place a link to them here. (youtube, website, github, ...) and **list the files in which they were used**.
-- Used ChatGPT? Generate a ChatGPT share link: options (three dots) > share and **list the files in which it was used**. This will not work if you have uploaded images in your prompt. In that case, add screenshots instead.
-
-It's not enough to only list the sources here, also add the sources to the top of the files in which you used them and indicate the specific parts of the code which are not your own (by writing comments and refering to the correct source(s)). \
-IF you use a source as the base/start for a file, then first place the source in the file and **COMMIT it IMMEDIATELY, BEFORE** adding your own code or modifying it. \
-**ALWAYS** use concise BUT CLEAR commit messages!
-
-Have a look at the example repository: https://github.com/EHB-MCT/example-readme
+- https://chatgpt.com/share/69584e4c-00a0-8000-aca7-befce3ea3567
+  = ik had grote problemen met de hoisting, veel werkte niet en uiteindelijk was het dat ik op mongoDB mijn ip adres voor iedereen moet openlaten
+- https://expressjs.com/en/guide/routing.html 
+  = gebruikt om je server te maken, routes (GET/POST) te definiëren en JSON-requests te lezen met express.json()
+- MongoDB Node.js driver docs
+  = legt uit hoe je met mongoClient connecteert en CRUD doet zoals find(), insertOne(), findOne() en updateOne()
+- https://www.mongodb.com/docs/manual/reference/operator/update/set/
+  = verklaart hoe $set alleen specifieke velden (zoals rating en reviewsCount) update zonder het hele document te vervangen
+- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+  = verklaart waarom je 400, 201 en 500 gebruikt om duidelijk te maken of een request fout is, iets succesvol is aangemaakt, of er een serverfout is
